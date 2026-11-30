@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复盘工作台</title>
+<style>
+  :root{
+    --bg:#f7f4ee; --paper:#fffdf9; --ink:#3b332c; --ink-soft:#7d7266;
+    --line:#e8e0d3; --accent:#b5654a; --accent-soft:#f4e3db;
+    --green:#6f8f6a; --green-soft:#e6efe3; --shadow:0 2px 12px rgba(90,70,50,.06);
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6; padding:28px 18px 60px;
+    background-image:radial-gradient(#e9e1d4 1px,transparent 1px); background-size:22px 22px;
+  }
+  .wrap{max-width:980px;margin:0 auto}
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .brand h1{font-size:26px;font-weight:600;letter-spacing:.5px}
+  .brand h1 .dot{color:var(--accent)}
+  .brand p{color:var(--ink-soft);font-size:13px;margin-top:2px}
+  .today{text-align:right}
+  .today .date{font-size:15px;font-weight:600}
+  .today .week{font-size:12px;color:var(--ink-soft)}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  button{font-family:inherit;font-size:13px;cursor:pointer;border:1px solid var(--line);background:var(--paper);
+    color:var(--ink);padding:7px 13px;border-radius:9px;transition:.15s}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  button.primary:hover{background:#a1553d;color:#fff}
+  button.ghost{border-style:dashed;color:var(--ink-soft)}
+  .tagbar{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 16px;margin-bottom:20px;box-shadow:var(--shadow)}
+  .tagbar .label{font-size:12px;color:var(--ink-soft);margin-bottom:10px;letter-spacing:.5px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;
+    cursor:pointer;transition:.15s;user-select:none;display:inline-flex;align-items:center;gap:6px}
+  .chip:hover{border-color:var(--accent)}
+  .chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .chip .swatch{width:8px;height:8px;border-radius:50%}
+  .chip-add{border-style:dashed;color:var(--ink-soft)}
+  .grid{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}body{padding:18px 12px 50px}}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;box-shadow:var(--shadow)}
+  .card h2{font-size:16px;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  .card h2 .count{font-size:12px;font-weight:400;color:var(--ink-soft);background:var(--bg);
+    padding:1px 8px;border-radius:999px}
+  .card .hint{font-size:12px;color:var(--ink-soft);margin-bottom:14px}
+  .compose{border:1px solid var(--line);border-radius:11px;padding:11px;background:#fff;margin-bottom:14px}
+  .compose textarea{width:100%;border:none;outline:none;resize:vertical;min-height:62px;font-family:inherit;
+    font-size:14px;color:var(--ink);background:transparent;line-height:1.6}
+  .compose textarea::placeholder{color:#b6ac9e}
+  .compose .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;flex-wrap:wrap}
+  .mini-tags{display:flex;gap:6px;flex-wrap:wrap}
+  .mini-tag{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);
+    cursor:pointer;user-select:none;background:#fff;color:var(--ink-soft)}
+  .mini-tag.on{color:#fff;border-color:var(--accent)}
+  .note{border-bottom:1px dashed var(--line);padding:13px 2px;position:relative}
+  .note:last-child{border-bottom:none}
+  .note .text{font-size:14px;white-space:pre-wrap;word-break:break-word}
+  .note .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .note .tag{font-size:11px;padding:2px 8px;border-radius:999px}
+  .note .time{font-size:11px;color:#b0a69a;margin-left:auto}
+  .note .del{position:absolute;top:10px;right:0;font-size:12px;color:#c4b9ab;background:none;border:none;padding:2px 6px}
+  .note .del:hover{color:var(--accent)}
+  .empty{text-align:center;color:#b0a69a;font-size:13px;padding:34px 10px}
+  .empty .ico{font-size:30px;display:block;margin-bottom:8px;opacity:.5}
+  .todo-add{display:flex;gap:8px;margin-bottom:12px}
+  .todo-add input{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-family:inherit;
+    font-size:14px;outline:none;background:#fff}
+  .todo-add input:focus{border-color:var(--accent)}
+  .todo{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px dashed var(--line)}
+  .todo:last-child{border-bottom:none}
+  .todo input[type=checkbox]{width:18px;height:18px;accent-color:var(--green);cursor:pointer;flex:none}
+  .todo .t{font-size:14px;flex:1;word-break:break-word}
+  .todo.done .t{text-decoration:line-through;color:#b0a69a}
+  .todo .x{background:none;border:none;color:#c4b9ab;font-size:15px;padding:2px 6px}
+  .todo .x:hover{color:var(--accent)}
+  .progress{margin-top:14px}
+  .progress .bar{height:7px;background:var(--bg);border-radius:99px;overflow:hidden}
+  .progress .bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
+  .progress .txt{font-size:12px;color:var(--ink-soft);margin-top:6px}
+  .modal-mask{position:fixed;inset:0;background:rgba(59,51,44,.35);display:none;align-items:center;
+    justify-content:center;z-index:50;padding:20px}
+  .modal-mask.show{display:flex}
+  .modal{background:var(--paper);border-radius:16px;padding:22px;width:100%;max-width:380px;box-shadow:0 10px 40px rgba(0,0,0,.15)}
+  .modal h3{font-size:16px;margin-bottom:14px}
+  .modal input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:14px;outline:none}
+  .modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);
+    color:#fff;padding:10px 20px;border-radius:99px;font-size:13px;opacity:0;transition:.25s;z-index:80;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .foot{text-align:center;color:#b6ac9e;font-size:11px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>复盘工作台<span class="dot">.</span></h1>
+      <p>记一笔，清一事，慢慢来比较快</p>
+    </div>
+    <div class="today">
+      <div class="date" id="todayDate"></div>
+      <div class="week" id="todayWeek"></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button class="primary" id="btnNote">+ 写笔记</button>
+    <button id="btnExport">导出数据</button>
+    <button id="btnImport">导入数据</button>
+    <button class="ghost" id="btnClear">清空全部</button>
+    <input type="file" id="fileInput" accept="application/json" style="display:none">
+  </div>
+
+  <div class="tagbar">
+    <div class="label">按标签筛选笔记</div>
+    <div class="chips" id="tagChips"></div>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>每日笔记 <span class="count" id="noteCount">0</span></h2>
+      <div class="hint">给今天留点痕迹，可打多个标签</div>
+
+      <div class="compose" id="compose">
+        <textarea id="noteText" placeholder="今天发生了什么、想到了什么……"></textarea>
+        <div class="row">
+          <div class="mini-tags" id="composeTags"></div>
+          <button class="primary" id="btnSaveNote">保存笔记</button>
+        </div>
+      </div>
+
+      <div id="noteList"></div>
+    </section>
+
+    <section class="card">
+      <h2>今日必办 <span class="count" id="todoCount">0/0</span></h2>
+      <div class="hint">只列今天真正要完成的事</div>
+      <div class="todo-add">
+        <input id="todoInput" placeholder="添加一件必办的事，回车确认">
+        <button class="primary" id="btnAddTodo">添加</button>
+      </div>
+      <div id="todoList"></div>
+      <div class="progress">
+        <div class="bar"><i id="progBar" style="width:0%"></i></div>
+        <div class="txt" id="progTxt">今天还没有任务</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="foot">数据只保存在这台设备的浏览器里 · 记得定期导出备份</div>
+</div>
+
+<div class="modal-mask" id="tagModal">
+  <div class="modal">
+    <h3>新增标签</h3>
+    <input id="newTagName" placeholder="输入标签名，如：阅读" maxlength="12">
+    <div class="row">
+      <button id="tagCancel">取消</button>
+      <button class="primary" id="tagOk">添加</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var KEY = 'review-workbench-v1';
+  var TAG_COLORS = ['#b5654a','#6f8f6a','#7a86a8','#b9934a','#a06a8c','#4f8a86','#a86b5a','#7d7266'];
+
+  var DEFAULT_TAGS = [
+    {name:'思维', color:'#7a86a8'},
+    {name:'健身', color:'#6f8f6a'},
+    {name:'饮食', color:'#b9934a'},
+    {name:'工作', color:'#b5654a'},
+    {name:'阅读', color:'#a06a8c'},
+    {name:'情绪', color:'#4f8a86'}
+  ];
+
+  function todayKey(){
+    var d=new Date();
+    return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  }
+  function pad(n){return n<10?'0'+n:''+n;}
+
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(!raw) return fresh();
+      var d=JSON.parse(raw);
+      if(!d || !Array.isArray(d.notes) || !Array.isArray(d.todos) || !Array.isArray(d.tags)) return fresh();
+      return d;
+    }catch(e){ return fresh(); }
+  }
+  function fresh(){
+    return {notes:[], todos:[], tags:DEFAULT_TAGS.slice(), filter:'全部', version:1};
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(data)); }
+    catch(e){ toast('保存失败，存储空间可能已满'); }
+  }
+  function uid(){ return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); }
+
+  var data = load();
+  var selectedTags = [];
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function toast(msg){
+    var t=$('toast'); t.textContent=msg; t.classList.add('show');
+    clearTimeout(t._timer); t._timer=setTimeout(function(){t.classList.remove('show');},1800);
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function tagColor(name){
+    for(var i=0;i<data.tags.length;i++) if(data.tags[i].name===name) return data.tags[i].color;
+    return '#7d7266';
+  }
+
+  function renderHeader(){
+    var d=new Date();
+    var weeks=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+    $('todayDate').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日';
+    $('todayWeek').textContent=d.getFullYear()+' · '+weeks[d.getDay()];
+  }
+
+  function renderChips(){
+    var html='<div class="chip '+(data.filter==='全部'?'active':'')+'" data-tag="全部">全部</div>';
+    data.tags.forEach(function(t){
+      html+='<div class="chip '+(data.filter===t.name?'active':'')+'" data-tag="'+esc(t.name)+'">'+
+        '<span class="swatch" style="background:'+t.color+'"></span>'+esc(t.name)+'</div>';
+    });
+    html+='<div class="chip chip-add" id="chipAdd">+ 新标签</div>';
+    $('tagChips').innerHTML=html;
+
+    Array.prototype.forEach.call($('tagChips').querySelectorAll('.chip[data-tag]'),function(el){
+      el.addEventListener('click',function(){
+        data.filter=el.getAttribute('data-tag'); save(); renderChips(); renderNotes();
+      });
+    });
+    $('chipAdd').addEventListener('click',function(){ $('tagModal').classList.add('show'); $('newTagName').focus(); });
+  }
+
+  function renderComposeTags(){
+    var html='';
+    data.tags.forEach(function(t){
+      var on=selectedTags.indexOf(t.name)>=0;
+      html+='<span class="mini-tag '+(on?'on':'')+'" data-tag="'+esc(t.name)+'" '+
+        (on?'style="background:'+t.color+';border-color:'+t.color+'"':'')+'>'+esc(t.name)+'</span>';
+    });
+    $('composeTags').innerHTML=html;
+    Array.prototype.forEach.call($('composeTags').querySelectorAll('.mini-tag'),function(el){
+      el.addEventListener('click',function(){
+        var name=el.getAttribute('data-tag');
+        var i=selectedTags.indexOf(name);
+        if(i>=0) selectedTags.splice(i,1); else selectedTags.push(name);
+        renderComposeTags();
+      });
+    });
+  }
+
+  function renderNotes(){
+    var list=data.notes.slice();
+    if(data.filter!=='全部'){
+      list=list.filter(function(n){ return n.tags && n.tags.indexOf(data.filter)>=0; });
+    }
+    $('noteCount').textContent=list.length;
+    if(list.length===0){
+      $('noteList').innerHTML='<div class="empty"><span class="ico">✎</span>'+
+        (data.filter==='全部'?'还没有笔记，写下第一条吧':'「'+esc(data.filter)+'」标签下还没有笔记')+'</div>';
+      return;
+    }
+    var html='';
+    list.forEach(function(n){
+      var tags=(n.tags||[]).map(function(t){
+        return '<span class="tag" style="background:'+tagColor(t)+'22;color:'+tagColor(t)+'">'+esc(t)+'</span>';
+      }).join('');
+      html+='<div class="note">'+
+        '<button class="del" data-id="'+n.id+'" title="删除">✕</button>'+
+        '<div class="text">'+esc(n.text)+'</div>'+
+        '<div class="meta">'+tags+'<span class="time">'+esc(n.date)+'</span></div>'+
+      '</div>';
+    });
+    $('noteList').innerHTML=html;
+    Array.prototype.forEach.call($('noteList').querySelectorAll('.del'),function(el){
+      el.addEventListener('click',function(){
+        var id=el.getAttribute('data-id');
+        if(!confirm('删除这条笔记？')) return;
+        data.notes=data.notes.filter(function(n){return n.id!==id;});
+        save(); renderNotes();
+      });
+    });
+  }
+
+  function renderTodos(){
+    var today=todayKey();
+    var list=data.todos.filter(function(t){return t.date===today;});
+    var done=list.filter(function(t){return t.done;}).length;
+    $('todoCount').textContent=done+'/'+list.length;
+    if(list.length===0){
+      $('todoList').innerHTML='<div class="empty"><span class="ico">☑</span>今天还没有必办，加一件吧</div>';
+    }else{
+      var html='';
+      list.forEach(function(t){
+        html+='<div class="todo '+(t.done?'done':'')+'">'+
+          '<input type="checkbox" '+(t.done?'checked':'')+' data-id="'+t.id+'">'+
+          '<span class="t">'+esc(t.text)+'</span>'+
+          '<button class="x" data-id="'+t.id+'">✕</button>'+
+        '</div>';
+      });
+      $('todoList').innerHTML=html;
+      Array.prototype.forEach.call($('todoList').querySelectorAll('input[type=checkbox]'),function(el){
+        el.addEventListener('change',function(){
+          var id=el.getAttribute('data-id');
+          data.todos.forEach(function(t){ if(t.id===id) t.done=el.checked; });
+          save(); renderTodos();
+        });
+      });
+      Array.prototype.forEach.call($('todoList').querySelectorAll('.x'),function(el){
+        el.addEventListener('click',function(){
+          var id=el.getAttribute('data-id');
+          data.todos=data.todos.filter(function(t){return t.id!==id;});
+          save(); renderTodos();
+        });
+      });
+    }
+    var pct=list.length?Math.round(done/list.length*100):0;
+    $('progBar').style.width=pct+'%';
+    $('progTxt').textContent=list.length?('已完成 '+done+' / '+list.length+' 件 · '+pct+'%'):'今天还没有任务';
+  }
+
+  function renderAll(){ renderHeader(); renderChips(); renderComposeTags(); renderNotes(); renderTodos(); }
+
+  $('btnSaveNote').addEventListener('click',function(){
+    var text=$('noteText').value.trim();
+    if(!text){ toast('先写点内容吧'); return; }
+    data.notes.unshift({ id:uid(), text:text, tags:selectedTags.slice(), date:todayKey(), createdAt:Date.now() });
+    $('noteText').value=''; selectedTags=[];
+    save(); renderComposeTags(); renderNotes();
+    toast('笔记已保存');
+  });
+
+  function addTodo(){
+    var text=$('todoInput').value.trim();
+    if(!text){ toast('写点内容再添加'); return; }
+    data.todos.push({ id:uid(), text:text, done:false, date:todayKey(), createdAt:Date.now() });
+    $('todoInput').value='';
+    save(); renderTodos();
+  }
+  $('btnAddTodo').addEventListener('click',addTodo);
+  $('todoInput').addEventListener('keydown',function(e){ if(e.key==='Enter') addTodo(); });
+
+  $('btnNote').addEventListener('click',function(){
+    $('noteText').focus();
+    $('compose').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+
+  $('tagOk').addEventListener('click',function(){
+    var name=$('newTagName').value.trim();
+    if(!name){ toast('请输入标签名'); return; }
+    if(data.tags.some(function(t){return t.name===name;})){ toast('这个标签已存在'); return; }
+    data.tags.push({ name:name, color:TAG_COLORS[data.tags.length % TAG_COLORS.length] });
+    $('newTagName').value=''; $('tagModal').classList.remove('show');
+    save(); renderChips(); renderComposeTags();
+    toast('标签「'+name+'」已添加');
+  });
+  $('tagCancel').addEventListener('click',function(){ $('tagModal').classList.remove('show'); });
+  $('tagModal').addEventListener('click',function(e){ if(e.target===$('tagModal')) $('tagModal').classList.remove('show'); });
+
+  $('btnExport').addEventListener('click',function(){
+    var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url; a.download='复盘工作台-'+todayKey()+'.json'; a.click();
+    URL.revokeObjectURL(url);
+    toast('已导出备份文件');
+  });
+  $('btnImport').addEventListener('click',function(){ $('fileInput').click(); });
+  $('fileInput').addEventListener('change',function(e){
+    var file=e.target.files[0]; if(!file) return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      try{
+        var d=JSON.parse(reader.result);
+        if(!d || !Array.isArray(d.notes) || !Array.isArray(d.todos) || !Array.isArray(d.tags)) throw new Error('bad');
+        if(!confirm('导入将覆盖当前所有数据，确定继续？')) return;
+        d.filter=d.filter||'全部'; data=d; save(); renderAll();
+        toast('导入成功');
+      }catch(err){ toast('文件格式不正确'); }
+    };
+    reader.readAsText(file);
+    e.target.value='';
+  });
+
+  $('btnClear').addEventListener('click',function(){
+    if(!confirm('确定清空所有笔记和清单？此操作不可恢复，建议先导出备份。')) return;
+    data=fresh(); selectedTags=[]; save(); renderAll(); toast('已清空');
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
