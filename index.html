@@ -18,20 +18,25 @@
     background-image:radial-gradient(#e9e1d4 1px,transparent 1px); background-size:22px 22px;
   }
   .wrap{max-width:980px;margin:0 auto}
-  header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
   .brand h1{font-size:26px;font-weight:600;letter-spacing:.5px}
   .brand h1 .dot{color:var(--accent)}
   .brand p{color:var(--ink-soft);font-size:13px;margin-top:2px}
   .today{text-align:right}
   .today .date{font-size:15px;font-weight:600}
   .today .week{font-size:12px;color:var(--ink-soft)}
-  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
   button{font-family:inherit;font-size:13px;cursor:pointer;border:1px solid var(--line);background:var(--paper);
     color:var(--ink);padding:7px 13px;border-radius:9px;transition:.15s}
   button:hover{border-color:var(--accent);color:var(--accent)}
   button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
   button.primary:hover{background:#a1553d;color:#fff}
   button.ghost{border-style:dashed;color:var(--ink-soft)}
+  .viewtabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:18px}
+  .vtab{padding:9px 20px;cursor:pointer;font-size:14px;color:var(--ink-soft);border-bottom:3px solid transparent;
+    margin-bottom:-2px;user-select:none;transition:.15s}
+  .vtab:hover{color:var(--accent)}
+  .vtab.active{color:var(--accent);font-weight:600;border-bottom-color:var(--accent)}
   .tagbar{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
     padding:14px 16px;margin-bottom:20px;box-shadow:var(--shadow)}
   .tagbar .label{font-size:12px;color:var(--ink-soft);margin-bottom:10px;letter-spacing:.5px}
@@ -45,7 +50,7 @@
   .grid{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
   @media(max-width:760px){.grid{grid-template-columns:1fr}body{padding:18px 12px 50px}}
   .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
-    padding:18px;box-shadow:var(--shadow)}
+    padding:18px;box-shadow:var(--shadow);margin-bottom:20px}
   .card h2{font-size:16px;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:8px}
   .card h2 .count{font-size:12px;font-weight:400;color:var(--ink-soft);background:var(--bg);
     padding:1px 8px;border-radius:999px}
@@ -61,7 +66,7 @@
   .mini-tag.on{color:#fff;border-color:var(--accent)}
   .note{border-bottom:1px dashed var(--line);padding:13px 2px;position:relative}
   .note:last-child{border-bottom:none}
-  .note .text{font-size:14px;white-space:pre-wrap;word-break:break-word}
+  .note .text{font-size:14px;white-space:pre-wrap;word-break:break-word;padding-right:24px}
   .note .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
   .note .tag{font-size:11px;padding:2px 8px;border-radius:999px}
   .note .time{font-size:11px;color:#b0a69a;margin-left:auto}
@@ -84,6 +89,34 @@
   .progress .bar{height:7px;background:var(--bg);border-radius:99px;overflow:hidden}
   .progress .bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
   .progress .txt{font-size:12px;color:var(--ink-soft);margin-top:6px}
+  /* 大纲 */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+  .stat .n{font-size:24px;font-weight:600;color:var(--accent)}
+  .stat .l{font-size:12px;color:var(--ink-soft);margin-top:2px}
+  .compare-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;cursor:pointer}
+  .compare-row .name{width:64px;font-size:13px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .compare-row .track{flex:1;height:20px;background:var(--bg);border-radius:6px;overflow:hidden}
+  .compare-row .fill{height:100%;border-radius:6px;transition:width .3s;min-width:2px}
+  .compare-row .num{width:36px;text-align:right;font-size:12px;color:var(--ink-soft);flex:none}
+  .compare-row.on .name{font-weight:600;color:var(--accent)}
+  .graph-wrap{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+  #graph{width:100%;height:auto;display:block}
+  .gtag,.gnode{cursor:pointer;transition:opacity .15s}
+  .gtag:hover,.gnode:hover{opacity:1}
+  .graph-detail{margin-top:10px;font-size:13px;color:var(--ink-soft);min-height:20px;
+    background:var(--bg);border-radius:8px;padding:8px 12px;display:none}
+  .graph-detail.show{display:block}
+  .graph-detail b{color:var(--accent)}
+  .outline-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+  .outline-filter .ofl{font-size:12px;color:var(--ink-soft);margin-right:4px}
+  .clear-filter{font-size:12px;color:var(--accent);cursor:pointer;text-decoration:underline;margin-left:4px}
+  .outline-note{border-left:3px solid var(--line);padding:10px 12px;margin-bottom:10px;background:#fff;border-radius:0 8px 8px 0}
+  .outline-note .txt{font-size:14px;white-space:pre-wrap;word-break:break-word}
+  .outline-note .meta{margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .outline-note .tag{font-size:11px;padding:2px 8px;border-radius:999px}
+  .outline-note .dt{font-size:11px;color:#b0a69a;margin-left:auto}
   .modal-mask{position:fixed;inset:0;background:rgba(59,51,44,.35);display:none;align-items:center;
     justify-content:center;z-index:50;padding:20px}
   .modal-mask.show{display:flex}
@@ -95,6 +128,7 @@
     color:#fff;padding:10px 20px;border-radius:99px;font-size:13px;opacity:0;transition:.25s;z-index:80;pointer-events:none}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .foot{text-align:center;color:#b6ac9e;font-size:11px;margin-top:26px}
+  [hidden]{display:none !important}
 </style>
 </head>
 <body>
@@ -118,39 +152,71 @@
     <input type="file" id="fileInput" accept="application/json" style="display:none">
   </div>
 
-  <div class="tagbar">
-    <div class="label">按标签筛选笔记</div>
-    <div class="chips" id="tagChips"></div>
+  <div class="viewtabs">
+    <div class="vtab active" data-view="daily">日常</div>
+    <div class="vtab" data-view="outline">大纲</div>
   </div>
 
-  <div class="grid">
-    <section class="card">
-      <h2>每日笔记 <span class="count" id="noteCount">0</span></h2>
-      <div class="hint">给今天留点痕迹，可打多个标签</div>
-
-      <div class="compose" id="compose">
-        <textarea id="noteText" placeholder="今天发生了什么、想到了什么……"></textarea>
-        <div class="row">
-          <div class="mini-tags" id="composeTags"></div>
-          <button class="primary" id="btnSaveNote">保存笔记</button>
+  <!-- ===== 日常视图 ===== -->
+  <div id="viewDaily">
+    <div class="tagbar">
+      <div class="label">按标签筛选笔记</div>
+      <div class="chips" id="tagChips"></div>
+    </div>
+    <div class="grid">
+      <section class="card">
+        <h2>每日笔记 <span class="count" id="noteCount">0</span></h2>
+        <div class="hint">给今天留点痕迹，可打多个标签</div>
+        <div class="compose" id="compose">
+          <textarea id="noteText" placeholder="今天发生了什么、想到了什么……"></textarea>
+          <div class="row">
+            <div class="mini-tags" id="composeTags"></div>
+            <button class="primary" id="btnSaveNote">保存笔记</button>
+          </div>
         </div>
-      </div>
+        <div id="noteList"></div>
+      </section>
+      <section class="card">
+        <h2>今日必办 <span class="count" id="todoCount">0/0</span></h2>
+        <div class="hint">只列今天真正要完成的事</div>
+        <div class="todo-add">
+          <input id="todoInput" placeholder="添加一件必办的事，回车确认">
+          <button class="primary" id="btnAddTodo">添加</button>
+        </div>
+        <div id="todoList"></div>
+        <div class="progress">
+          <div class="bar"><i id="progBar" style="width:0%"></i></div>
+          <div class="txt" id="progTxt">今天还没有任务</div>
+        </div>
+      </section>
+    </div>
+  </div>
 
-      <div id="noteList"></div>
+  <!-- ===== 大纲视图 ===== -->
+  <div id="viewOutline" hidden>
+    <div class="stats" id="statRow"></div>
+
+    <section class="card">
+      <h2>标签对比 <span class="count" id="tagCompareCount"></span></h2>
+      <div class="hint">按笔记数量排序 · 点击标签即可筛选下方笔记与图谱</div>
+      <div id="tagCompare"></div>
     </section>
 
     <section class="card">
-      <h2>今日必办 <span class="count" id="todoCount">0/0</span></h2>
-      <div class="hint">只列今天真正要完成的事</div>
-      <div class="todo-add">
-        <input id="todoInput" placeholder="添加一件必办的事，回车确认">
-        <button class="primary" id="btnAddTodo">添加</button>
+      <h2>知识图谱</h2>
+      <div class="hint">中心为工作台，内圈是标签，外圈是笔记 · 点击节点查看或筛选</div>
+      <div class="graph-wrap"><svg id="graph" viewBox="0 0 800 520" role="img" aria-label="笔记标签知识图谱"></svg></div>
+      <div class="graph-detail" id="graphDetail"></div>
+    </section>
+
+    <section class="card">
+      <h2>全部笔记 <span class="count" id="outlineNoteCount">0</span></h2>
+      <div class="hint">可多选标签做交叉比较（选中任一标签即显示）</div>
+      <div class="outline-filter" id="outlineFilter">
+        <span class="ofl">筛选：</span><span id="outlineChips"></span>
+        <span class="clear-filter" id="clearFilter">清除</span>
       </div>
-      <div id="todoList"></div>
-      <div class="progress">
-        <div class="bar"><i id="progBar" style="width:0%"></i></div>
-        <div class="txt" id="progTxt">今天还没有任务</div>
-      </div>
+      <div id="outlineNotes"></div>
     </section>
   </div>
 
@@ -176,14 +242,10 @@
 
   var KEY = 'review-workbench-v1';
   var TAG_COLORS = ['#b5654a','#6f8f6a','#7a86a8','#b9934a','#a06a8c','#4f8a86','#a86b5a','#7d7266'];
-
   var DEFAULT_TAGS = [
-    {name:'思维', color:'#7a86a8'},
-    {name:'健身', color:'#6f8f6a'},
-    {name:'饮食', color:'#b9934a'},
-    {name:'工作', color:'#b5654a'},
-    {name:'阅读', color:'#a06a8c'},
-    {name:'情绪', color:'#4f8a86'}
+    {name:'思维', color:'#7a86a8'}, {name:'健身', color:'#6f8f6a'},
+    {name:'饮食', color:'#b9934a'}, {name:'工作', color:'#b5654a'},
+    {name:'阅读', color:'#a06a8c'}, {name:'情绪', color:'#4f8a86'}
   ];
 
   function todayKey(){
@@ -191,7 +253,6 @@
     return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
   }
   function pad(n){return n<10?'0'+n:''+n;}
-
   function load(){
     try{
       var raw=localStorage.getItem(KEY);
@@ -201,9 +262,7 @@
       return d;
     }catch(e){ return fresh(); }
   }
-  function fresh(){
-    return {notes:[], todos:[], tags:DEFAULT_TAGS.slice(), filter:'全部', version:1};
-  }
+  function fresh(){ return {notes:[], todos:[], tags:DEFAULT_TAGS.slice(), filter:'全部', version:1}; }
   function save(){
     try{ localStorage.setItem(KEY, JSON.stringify(data)); }
     catch(e){ toast('保存失败，存储空间可能已满'); }
@@ -211,8 +270,9 @@
   function uid(){ return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); }
 
   var data = load();
-  var selectedTags = [];
-
+  var selectedTags = [];      // 写笔记时选的标签
+  var outlineSelected = [];   // 大纲多选筛选
+  var currentView = 'daily';
   var $ = function(id){ return document.getElementById(id); };
 
   function toast(msg){
@@ -227,6 +287,14 @@
   function tagColor(name){
     for(var i=0;i<data.tags.length;i++) if(data.tags[i].name===name) return data.tags[i].color;
     return '#7d7266';
+  }
+  function tagCounts(){
+    var counts={};
+    data.tags.forEach(function(t){ counts[t.name]=0; });
+    data.notes.forEach(function(n){
+      (n.tags||[]).forEach(function(t){ if(counts[t]!==undefined) counts[t]++; });
+    });
+    return counts;
   }
 
   function renderHeader(){
@@ -244,7 +312,6 @@
     });
     html+='<div class="chip chip-add" id="chipAdd">+ 新标签</div>';
     $('tagChips').innerHTML=html;
-
     Array.prototype.forEach.call($('tagChips').querySelectorAll('.chip[data-tag]'),function(el){
       el.addEventListener('click',function(){
         data.filter=el.getAttribute('data-tag'); save(); renderChips(); renderNotes();
@@ -294,13 +361,9 @@
       '</div>';
     });
     $('noteList').innerHTML=html;
-    Array.prototype.forEach.call($('noteList').querySelectorAll('.del'),function(el){
-      el.addEventListener('click',function(){
-        var id=el.getAttribute('data-id');
-        if(!confirm('删除这条笔记？')) return;
-        data.notes=data.notes.filter(function(n){return n.id!==id;});
-        save(); renderNotes();
-      });
+    bindDelete($('noteList'),'.del',function(id){
+      data.notes=data.notes.filter(function(n){return n.id!==id;});
+      save(); renderAll();
     });
   }
 
@@ -328,12 +391,9 @@
           save(); renderTodos();
         });
       });
-      Array.prototype.forEach.call($('todoList').querySelectorAll('.x'),function(el){
-        el.addEventListener('click',function(){
-          var id=el.getAttribute('data-id');
-          data.todos=data.todos.filter(function(t){return t.id!==id;});
-          save(); renderTodos();
-        });
+      bindDelete($('todoList'),'.x',function(id){
+        data.todos=data.todos.filter(function(t){return t.id!==id;});
+        save(); renderTodos();
       });
     }
     var pct=list.length?Math.round(done/list.length*100):0;
@@ -341,14 +401,203 @@
     $('progTxt').textContent=list.length?('已完成 '+done+' / '+list.length+' 件 · '+pct+'%'):'今天还没有任务';
   }
 
-  function renderAll(){ renderHeader(); renderChips(); renderComposeTags(); renderNotes(); renderTodos(); }
+  function bindDelete(container,sel,fn){
+    Array.prototype.forEach.call(container.querySelectorAll(sel),function(el){
+      el.addEventListener('click',function(){
+        var id=el.getAttribute('data-id');
+        if(!confirm('删除这条记录？')) return;
+        fn(id);
+      });
+    });
+  }
+
+  // ---------- 大纲 ----------
+  function renderStats(){
+    var counts=tagCounts();
+    var active=data.tags.filter(function(t){return counts[t.name]>0;});
+    var top=active.slice().sort(function(a,b){return counts[b.name]-counts[a.name];})[0];
+    var untagged=data.notes.filter(function(n){return !n.tags || n.tags.length===0;}).length;
+    var html='';
+    html+='<div class="stat"><div class="n">'+data.notes.length+'</div><div class="l">全部笔记</div></div>';
+    html+='<div class="stat"><div class="n">'+active.length+'/'+data.tags.length+'</div><div class="l">活跃标签</div></div>';
+    html+='<div class="stat"><div class="n" style="font-size:17px;padding-top:6px">'+(top?esc(top.name):'—')+'</div><div class="l">'+(top?'最多 '+counts[top.name]+' 篇':'暂无标签笔记')+'</div></div>';
+    html+='<div class="stat"><div class="n">'+untagged+'</div><div class="l">未打标签</div></div>';
+    $('statRow').innerHTML=html;
+  }
+
+  function renderCompare(){
+    var counts=tagCounts();
+    var rows=data.tags.map(function(t){return {name:t.name,color:t.color,n:counts[t.name]};})
+      .filter(function(r){return r.n>0;})
+      .sort(function(a,b){return b.n-a.n;});
+    $('tagCompareCount').textContent=rows.length+' 个标签';
+    if(rows.length===0){
+      $('tagCompare').innerHTML='<div class="empty">还没有带标签的笔记</div>';
+      return;
+    }
+    var max=rows[0].n;
+    var html='';
+    rows.forEach(function(r){
+      var on=outlineSelected.indexOf(r.name)>=0;
+      html+='<div class="compare-row '+(on?'on':'')+'" data-tag="'+esc(r.name)+'">'+
+        '<span class="name">'+esc(r.name)+'</span>'+
+        '<span class="track"><span class="fill" style="width:'+Math.round(r.n/max*100)+'%;background:'+r.color+'"></span></span>'+
+        '<span class="num">'+r.n+'</span>'+
+      '</div>';
+    });
+    $('tagCompare').innerHTML=html;
+    Array.prototype.forEach.call($('tagCompare').querySelectorAll('.compare-row'),function(el){
+      el.addEventListener('click',function(){ toggleOutlineTag(el.getAttribute('data-tag')); });
+    });
+  }
+
+  function renderOutlineChips(){
+    var html='<span class="chip '+(outlineSelected.length===0?'active':'')+'" data-tag="">全部</span>';
+    data.tags.forEach(function(t){
+      html+='<span class="chip '+(outlineSelected.indexOf(t.name)>=0?'active':'')+'" data-tag="'+esc(t.name)+'">'+
+        '<span class="swatch" style="background:'+t.color+'"></span>'+esc(t.name)+'</span>';
+    });
+    $('outlineChips').innerHTML=html;
+    Array.prototype.forEach.call($('outlineChips').querySelectorAll('.chip'),function(el){
+      el.addEventListener('click',function(){
+        var name=el.getAttribute('data-tag');
+        if(name===''){ outlineSelected=[]; }
+        else{ toggleOutlineTag(name); return; }
+        renderOutline();
+      });
+    });
+  }
+
+  function toggleOutlineTag(name){
+    var i=outlineSelected.indexOf(name);
+    if(i>=0) outlineSelected.splice(i,1); else outlineSelected.push(name);
+    renderOutline();
+  }
+
+  function renderOutlineNotes(){
+    var list=data.notes.slice().sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0);});
+    if(outlineSelected.length>0){
+      list=list.filter(function(n){
+        return (n.tags||[]).some(function(t){return outlineSelected.indexOf(t)>=0;});
+      });
+    }
+    $('outlineNoteCount').textContent=list.length;
+    if(list.length===0){
+      $('outlineNotes').innerHTML='<div class="empty"><span class="ico">☰</span>'+
+        (outlineSelected.length?'当前筛选下没有笔记':'还没有笔记')+'</div>';
+      return;
+    }
+    var html='';
+    list.forEach(function(n){
+      var tags=(n.tags||[]).map(function(t){
+        return '<span class="tag" style="background:'+tagColor(t)+'22;color:'+tagColor(t)+'">'+esc(t)+'</span>';
+      }).join('');
+      html+='<div class="outline-note" data-id="'+n.id+'">'+
+        '<div class="txt">'+esc(n.text)+'</div>'+
+        '<div class="meta">'+tags+'<span class="dt">'+esc(n.date)+'</span></div>'+
+      '</div>';
+    });
+    $('outlineNotes').innerHTML=html;
+  }
+
+  function renderGraph(){
+    var svg=$('graph');
+    var counts=tagCounts();
+    var active=data.tags.filter(function(t){return counts[t.name]>0;});
+    if(active.length===0){
+      svg.innerHTML='<text x="400" y="260" text-anchor="middle" fill="#b0a69a" font-size="16">还没有笔记，图谱会在记录后生成</text>';
+      $('graphDetail').classList.remove('show');
+      return;
+    }
+    var W=800,H=520,cx=400,cy=260,R1=148,R2=222;
+    var tagPos={};
+    active.forEach(function(t,i){
+      var a=-Math.PI/2+i*2*Math.PI/active.length;
+      tagPos[t.name]={x:cx+R1*Math.cos(a),y:cy+R1*Math.sin(a),a:a,color:t.color};
+    });
+    var lines='',nodes='',texts='';
+    active.forEach(function(t){
+      var p=tagPos[t.name];
+      lines+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p.x.toFixed(1)+'" y2="'+p.y.toFixed(1)+
+        '" stroke="'+p.color+'" stroke-width="2" opacity="0.35"/>';
+    });
+    var per={};
+    var noteIndex={};
+    data.notes.forEach(function(n){
+      var linked=(n.tags||[]).filter(function(t){return tagPos[t];});
+      var primary=linked[0]||active[0].name;
+      var base=tagPos[primary].a;
+      var i=per[primary]||0; per[primary]=i+1;
+      var spread=Math.PI/Math.max(active.length,3)*0.85;
+      var jitter=((i%5)-2)/2*(spread/2);
+      var r=R2+(Math.floor(i/5)%3)*22;
+      var a=base+jitter;
+      var x=cx+r*Math.cos(a), y=cy+r*Math.sin(a);
+      linked.forEach(function(t){
+        lines+='<line x1="'+tagPos[t].x.toFixed(1)+'" y1="'+tagPos[t].y.toFixed(1)+
+          '" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="'+tagPos[t].color+
+          '" stroke-width="1" opacity="0.26"/>';
+      });
+      nodes+='<circle class="gnode" data-note="'+n.id+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+
+        '" r="7" fill="'+tagPos[primary].color+'" opacity="0.85"/>';
+      noteIndex[n.id]={x:x,y:y,note:n};
+    });
+    active.forEach(function(t){
+      var p=tagPos[t.name];
+      var r=Math.min(30,15+counts[t.name]*2);
+      var on=outlineSelected.indexOf(t.name)>=0;
+      nodes+='<circle class="gtag" data-tag="'+esc(t.name)+'" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+
+        '" r="'+r+'" fill="#fff" stroke="'+t.color+'" stroke-width="'+(on?5:3)+'"/>';
+      texts+='<text x="'+p.x.toFixed(1)+'" y="'+(p.y+4).toFixed(1)+
+        '" text-anchor="middle" font-size="12" fill="'+t.color+'">'+esc(t.name)+'</text>';
+    });
+    svg.innerHTML=lines+nodes+
+      '<circle cx="'+cx+'" cy="'+cy+'" r="36" fill="#b5654a"/>'+
+      '<text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="14" fill="#fff">复盘</text>'+texts;
+
+    Array.prototype.forEach.call(svg.querySelectorAll('.gtag'),function(el){
+      el.addEventListener('click',function(){ toggleOutlineTag(el.getAttribute('data-tag')); });
+    });
+    Array.prototype.forEach.call(svg.querySelectorAll('.gnode'),function(el){
+      el.addEventListener('click',function(){
+        var item=noteIndex[el.getAttribute('data-note')];
+        if(!item) return;
+        var n=item.note;
+        var tagText=(n.tags||[]).map(function(t){
+          return '<span style="color:'+tagColor(t)+'">'+esc(t)+'</span>';
+        }).join(' · ')||'无标签';
+        var d=$('graphDetail');
+        d.innerHTML='<b>'+esc(n.date)+'</b> · '+tagText+'<br>'+esc(n.text);
+        d.classList.add('show');
+      });
+    });
+  }
+
+  function renderOutline(){ renderStats(); renderCompare(); renderOutlineChips(); renderOutlineNotes(); renderGraph(); }
+
+  function renderAll(){
+    renderHeader(); renderChips(); renderComposeTags(); renderNotes(); renderTodos(); renderOutline();
+  }
+
+  // 视图切换
+  Array.prototype.forEach.call(document.querySelectorAll('.vtab'),function(el){
+    el.addEventListener('click',function(){
+      currentView=el.getAttribute('data-view');
+      Array.prototype.forEach.call(document.querySelectorAll('.vtab'),function(v){v.classList.remove('active');});
+      el.classList.add('active');
+      $('viewDaily').hidden=currentView!=='daily';
+      $('viewOutline').hidden=currentView!=='outline';
+      if(currentView==='outline') renderOutline();
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
 
   $('btnSaveNote').addEventListener('click',function(){
     var text=$('noteText').value.trim();
     if(!text){ toast('先写点内容吧'); return; }
     data.notes.unshift({ id:uid(), text:text, tags:selectedTags.slice(), date:todayKey(), createdAt:Date.now() });
     $('noteText').value=''; selectedTags=[];
-    save(); renderComposeTags(); renderNotes();
+    save(); renderComposeTags(); renderNotes(); renderOutline();
     toast('笔记已保存');
   });
 
@@ -363,6 +612,12 @@
   $('todoInput').addEventListener('keydown',function(e){ if(e.key==='Enter') addTodo(); });
 
   $('btnNote').addEventListener('click',function(){
+    if(currentView!=='daily'){
+      Array.prototype.forEach.call(document.querySelectorAll('.vtab'),function(v){
+        v.classList.toggle('active',v.getAttribute('data-view')==='daily');
+      });
+      currentView='daily'; $('viewDaily').hidden=false; $('viewOutline').hidden=true;
+    }
     $('noteText').focus();
     $('compose').scrollIntoView({behavior:'smooth',block:'center'});
   });
@@ -373,11 +628,13 @@
     if(data.tags.some(function(t){return t.name===name;})){ toast('这个标签已存在'); return; }
     data.tags.push({ name:name, color:TAG_COLORS[data.tags.length % TAG_COLORS.length] });
     $('newTagName').value=''; $('tagModal').classList.remove('show');
-    save(); renderChips(); renderComposeTags();
+    save(); renderChips(); renderComposeTags(); renderOutline();
     toast('标签「'+name+'」已添加');
   });
   $('tagCancel').addEventListener('click',function(){ $('tagModal').classList.remove('show'); });
   $('tagModal').addEventListener('click',function(e){ if(e.target===$('tagModal')) $('tagModal').classList.remove('show'); });
+
+  $('clearFilter').addEventListener('click',function(){ outlineSelected=[]; renderOutline(); });
 
   $('btnExport').addEventListener('click',function(){
     var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
@@ -396,7 +653,7 @@
         var d=JSON.parse(reader.result);
         if(!d || !Array.isArray(d.notes) || !Array.isArray(d.todos) || !Array.isArray(d.tags)) throw new Error('bad');
         if(!confirm('导入将覆盖当前所有数据，确定继续？')) return;
-        d.filter=d.filter||'全部'; data=d; save(); renderAll();
+        d.filter=d.filter||'全部'; data=d; outlineSelected=[]; save(); renderAll();
         toast('导入成功');
       }catch(err){ toast('文件格式不正确'); }
     };
@@ -406,7 +663,7 @@
 
   $('btnClear').addEventListener('click',function(){
     if(!confirm('确定清空所有笔记和清单？此操作不可恢复，建议先导出备份。')) return;
-    data=fresh(); selectedTags=[]; save(); renderAll(); toast('已清空');
+    data=fresh(); selectedTags=[]; outlineSelected=[]; save(); renderAll(); toast('已清空');
   });
 
   renderAll();
